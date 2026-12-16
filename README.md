@@ -1,92 +1,110 @@
+<div align="center">
+
+<img src="docs/logo.png" alt="Audio Engine logo" width="110" />
+
 # Audio Engine
 
-**Your browser's audio, under your control.**
-
-Boost volume beyond 100%, shape sound with a 5-band EQ, tame loud ads with a compressor — and do it automatically, per site, without touching a slider twice.
+**Per-site audio controls for your browser.**
 
 [![Chrome](https://img.shields.io/badge/Chrome-MV3-4285F4?logo=googlechrome&logoColor=white)](https://github.com/huseyincancalti/Audio-Engine/releases)
 [![Firefox](https://img.shields.io/badge/Firefox-MV2-FF7139?logo=firefox&logoColor=white)](https://github.com/huseyincancalti/Audio-Engine/releases)
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
----
+</div>
 
-## What it does
+Set volume, equalizer, and compression rules per site, then let Audio Engine apply them when you return. Volume can go above 100%, with settings managed from the popup and options page.
 
-Audio Engine sits quietly in your browser. Set a rule once — `*.youtube.com → 150%` — and it applies every time you visit. No popup required. No babysitting.
+<div align="center">
 
-- **Volume 0–1000%** with smooth ramping (no pops, no clipping)
-- **5-band EQ** — 60 Hz · 250 Hz · 1 kHz · 4 kHz · 12 kHz, ±12 dB each
-- **Dynamic Range Compression** — loud ads quieter, quiet dialogue louder
-- **Mono mix** — fold stereo to mono with one toggle
-- **Rule engine** — domain-based rules, exact match > subdomain > wildcard, auto-applied
-- **Auto-wake** — rules fire when you open a tab, no popup needed
-- **Live VU meter** — pulsing badge and level bar in the popup while audio plays
+**[Install](#install)** · **[Quick start](#quick-start)** · **[Features](#features)** · **[Screenshots](#screenshots)** · **[Limitations and privacy](#limitations-and-privacy)** · **[Architecture and build](#architecture-and-build)** · **[License](#license)**
 
----
+<br>
 
-## Browser Support
+<img src="docs/screenshots/audio-popup.png" alt="Audio Engine popup with volume and equalizer controls" width="360" />
 
-| Browser | Version | Status |
-|---|---|---|
-| Chrome | 116+ | Full — `tabCapture` + offscreen, works on every site including Netflix, TikTok |
-| Edge / Brave | 116+ | Full — same as Chrome |
-| Firefox | 140+ | Full on most sites — Web Audio engine, DRM content plays normally without boost |
-| LibreWolf | 140+ | Full — same as Firefox, see install note below |
-
----
+</div>
 
 ## Install
 
+### Browser support
+
+| Browser | Version | Status |
+|---|---|---|
+| Chrome | 116+ | Full — `tabCapture` and offscreen processing, including Netflix and TikTok |
+| Edge / Brave | 116+ | Full — same as Chrome |
+| Firefox | 140+ | Full on most sites — Web Audio engine; DRM content plays normally without boost |
+| LibreWolf | 140+ | Full — same as Firefox; see install note below |
+
 ### Chrome, Edge, Brave
 
-> A Chrome Web Store listing is coming. Until then, load it as an unpacked extension.
+A Chrome Web Store listing is coming. Until then, load the unpacked extension:
 
-1. Go to the [Releases page](https://github.com/huseyincancalti/Audio-Engine/releases) and download **`audio-engine-chrome.zip`**
-2. Unzip the file anywhere
-3. Open `chrome://extensions` → enable **Developer mode** (toggle, top right)
-4. Click **Load unpacked** → select the unzipped folder
-5. Pin the extension icon to your toolbar
+1. Download **`audio-engine-chrome.zip`** from the [Releases page](https://github.com/huseyincancalti/Audio-Engine/releases).
+2. Unzip the file anywhere.
+3. Open `chrome://extensions` and enable **Developer mode**.
+4. Click **Load unpacked** and select the unzipped folder.
+5. Pin the extension icon to your toolbar.
 
-Done. The extension survives browser restarts.
-
----
+The extension remains installed across browser restarts.
 
 ### Firefox
 
-> A Firefox Add-ons (AMO) listing is coming. Until then, install the `.xpi` directly.
+A Firefox Add-ons (AMO) listing is coming. Until then, install the `.xpi` directly:
 
-1. Go to the [Releases page](https://github.com/huseyincancalti/Audio-Engine/releases) and download **`audio-engine-firefox.xpi`**
-2. Open `about:addons` → click the **⚙️ gear icon** → **Install Add-on From File**
-3. Select the `.xpi` → confirm the install
+1. Download **`audio-engine-firefox.xpi`** from the [Releases page](https://github.com/huseyincancalti/Audio-Engine/releases).
+2. Open `about:addons`, click the **gear icon**, and choose **Install Add-on From File**.
+3. Select the `.xpi` and confirm.
 
-The extension stays installed across restarts.
-
----
+The extension remains installed across restarts.
 
 ### LibreWolf
 
-LibreWolf requires one extra step (Firefox doesn't):
+LibreWolf requires one extra step:
 
-1. Go to `about:config` → search for **`xpinstall.signatures.required`** → set to **`false`**
-2. Then follow the Firefox steps above
+1. Open `about:config`, find **`xpinstall.signatures.required`**, and set it to `false`.
+2. Follow the Firefox installation steps above.
 
-You only need to do this once.
+This setting only needs to be changed once.
 
----
+## Quick start
 
-## How to use
+1. Visit a site with audio.
+2. Click the **Audio Engine** toolbar icon.
+3. Move the volume slider to adjust playback.
+4. Click **Save Rule** to apply that setting automatically on future visits to the domain.
 
-1. Visit a site with audio — YouTube, Spotify, a podcast, anything
-2. Click the **Audio Engine** icon in your toolbar
-3. Move the volume slider — audio responds instantly
-4. Hit **Save Rule** to lock in the setting for this domain
-5. Done — next time you open that site, it applies automatically
+The power button toggles capture for the current tab. The EQ and DRC panels are in the same popup. Open the dedicated settings page using the gear icon to manage rules and groups or change the theme.
 
-The power button toggles capture for the current tab. The EQ and DRC panels are in the same popup. Options (rule manager, groups, theme) are in the dedicated settings page via the gear icon.
+## Features
 
----
+- **Volume 0–1000%** with smooth ramping to reduce pops and clipping.
+- **5-band EQ** — 60 Hz, 250 Hz, 1 kHz, 4 kHz, and 12 kHz, ±12 dB each.
+- **Dynamic Range Compression** — reduces the difference between loud and quiet audio.
+- **Mono mix** — folds stereo to mono with one toggle.
+- **Rule engine** — domain-based rules; exact match takes precedence over subdomain and wildcard matches.
+- **Auto-wake** — rules apply when a tab opens, without opening the popup.
+- **Live VU meter** — pulsing badge and level bar in the popup while audio plays.
 
-## Known Limitations
+Most volume extensions affect the entire operating system or cap out at 200%. Audio Engine works at the tab level, with per-site rules and an audio chain for each browser implementation.
+
+The Firefox version was built because `tabCapture` was never implemented there ([Bugzilla #1391223](https://bugzilla.mozilla.org/show_bug.cgi?id=1391223), open since 2017). Its engine therefore uses a different approach from Chrome.
+
+## Screenshots
+
+<img src="docs/screenshots/audio-dashboard.png" alt="Audio Engine rule groups dashboard" />
+View and manage groups of domain rules.
+
+<details>
+<summary>More screenshots</summary>
+
+<img src="docs/screenshots/audio-settings.png" alt="Audio Engine settings" />
+Configure extension preferences.
+
+<img src="docs/screenshots/audio-start.png" alt="Audio Engine start screen" />
+View the extension's initial screen.
+
+</details>
+
+## Limitations and privacy
 
 | Situation | Chrome | Firefox |
 |---|---|---|
@@ -95,11 +113,74 @@ The power button toggles capture for the current tab. The EQ and DRC panels are 
 | `chrome://` and extension pages | No | No |
 | Ads inside iframes | No | No |
 
-Firefox's limitations are architectural — `tabCapture` was never implemented in Firefox, so the engine hooks directly into `<video>`/`<audio>` elements on the page instead. DRM-locked streams can't be touched this way without silencing them permanently, so they're intentionally skipped.
+Firefox's limitations are architectural: `tabCapture` was never implemented in Firefox, so the engine hooks into `<video>` and `<audio>` elements on the page instead. DRM-locked streams are intentionally skipped because hooking them this way could silence them permanently.
 
----
+The Firefox manifest declares no required data collection. The Chrome manifest requests `tabCapture` and host access to all URLs so the extension can process audio on sites you visit.
 
-## Building from source
+## Architecture and build
+
+### Chrome (Manifest V3)
+
+```
+┌──────────┐   ENABLE/DISABLE   ┌────────────┐  START_CAPTURE   ┌────────────────────┐
+│  Popup   │ ─────────────────► │ Background │ ───────────────► │ Offscreen Document  │
+│ (React)  │   UPDATE/STATUS    │  (worker)  │  UPDATE_SETTINGS │  (Web Audio engine) │
+└──────────┘                    └────────────┘                   └────────────────────┘
+                                      │                                    │
+                                      │  getMediaStreamId(tabId)           │ tabCapture stream
+                                      └──────────────────────────────────► │ → EQ → Gain → DRC
+                                                                            │ → Analyser → dest
+```
+
+- **Background service worker:** orchestrates tab capture, resolves rules, and manages offscreen lifetime.
+- **Offscreen document:** processes captured audio through Web Audio and returns VU levels.
+- **Content scripts:** synchronize fullscreen state through a MAIN-world intercept and ISOLATED-world bridge.
+- **Popup:** reads state from the background and sends commands.
+
+Audio chain per tab:
+
+```
+tabCapture stream → BiquadFilter ×5 (EQ) → GainNode (0–10×) → [ChannelSplitter/Merger (mono?)]
+  → DynamicsCompressor → AnalyserNode (VU) → destination
+```
+
+### Firefox (Manifest V2)
+
+```
+┌──────────┐  START_CAPTURE   ┌────────────┐  sendMessage  ┌──────────────────────┐
+│  Popup   │ ───────────────► │ Background │ ────────────► │   Content Script      │
+│ (React)  │  UPDATE/STOP     │ (persistent│               │  (audio engine lives  │
+└──────────┘                  │  bg page)  │               │   here, per tab)      │
+                              └────────────┘               └──────────────────────┘
+```
+
+- **Background page:** persistent; orchestrates, resolves rules, and contacts content scripts.
+- **Content script:** runs the Web Audio engine in the page and hooks `<video>` and `<audio>` elements.
+- **DRM guard:** skips elements with `mediaKeys`; hooking them could silence them permanently.
+- **CORS taint guard:** skips cross-origin elements without CORS headers for the same reason.
+- **Neutral passthrough:** Stop sets gain to 1.0, EQ to 0 dB, and DRC to transparent; the wired graph passes audio unchanged.
+
+Audio chain:
+
+```text
+<video>/<audio> element → createMediaElementSource (or MediaStreamSource for WebRTC)
+  → BiquadFilter ×5 (EQ) → GainNode → [mono?] → DynamicsCompressor → AnalyserNode → destination
+```
+
+### Rule resolution
+
+```
+Priority (highest → lowest):
+  1. One-off override (user moved slider manually, not saved)
+  2. Exact match       music.youtube.com
+  3. Subdomain match   *.youtube.com
+  4. Wide wildcard     *.com  / group pattern
+  5. Global default
+
+Tie-breaking: score = len(literal chars) − (wildcard count × 10), higher wins
+```
+
+### Building from source
 
 ```bash
 # Clone
@@ -121,84 +202,11 @@ npm run build       # → audio-engine-firefox/dist/
 
 **Load in Firefox:** `about:debugging` → This Firefox → Load Temporary Add-on → select `audio-engine-firefox/dist/manifest.json`
 
----
+Audio Engine uses a React popup and options UI, a service worker for Chrome, and the Web Audio API in both browser implementations.
 
-## Architecture
+## License
 
-### Chrome (Manifest V3)
-
-```
-┌──────────┐   ENABLE/DISABLE   ┌────────────┐  START_CAPTURE   ┌────────────────────┐
-│  Popup   │ ─────────────────► │ Background │ ───────────────► │ Offscreen Document  │
-│ (React)  │   UPDATE/STATUS    │  (worker)  │  UPDATE_SETTINGS │  (Web Audio engine) │
-└──────────┘                    └────────────┘                   └────────────────────┘
-                                      │                                    │
-                                      │  getMediaStreamId(tabId)           │ tabCapture stream
-                                      └──────────────────────────────────► │ → EQ → Gain → DRC
-                                                                            │ → Analyser → dest
-```
-
-- **Background service worker**: orchestrates tab capture, resolves rules, manages offscreen lifetime
-- **Offscreen document**: one per active capture; processes audio via Web Audio API; returns VU levels
-- **Content scripts**: fullscreen sync (MAIN world intercept + ISOLATED world bridge)
-- **Popup**: thin view; reads state from background, writes commands back
-
-**Audio chain (per tab):**
-```
-tabCapture stream → BiquadFilter ×5 (EQ) → GainNode (0–10×) → [ChannelSplitter/Merger (mono?)]
-  → DynamicsCompressor → AnalyserNode (VU) → destination
-```
-
----
-
-### Firefox (Manifest V2)
-
-```
-┌──────────┐  START_CAPTURE   ┌────────────┐  sendMessage  ┌──────────────────────┐
-│  Popup   │ ───────────────► │ Background │ ────────────► │   Content Script      │
-│ (React)  │  UPDATE/STOP     │ (persistent│               │  (audio engine lives  │
-└──────────┘                  │  bg page)  │               │   here, per tab)      │
-                              └────────────┘               └──────────────────────┘
-```
-
-- **Background page** (persistent, never sleeps): orchestrates, resolves rules, pings content scripts
-- **Content script**: runs the full Web Audio engine inside the page; hooks `<video>`/`<audio>` elements
-
-**Audio chain:**
-```
-<video>/<audio> element → createMediaElementSource (or MediaStreamSource for WebRTC)
-  → BiquadFilter ×5 (EQ) → GainNode → [mono?] → DynamicsCompressor → AnalyserNode → destination
-```
-
-**Guards:**
-- **DRM guard** — elements with `mediaKeys` set (Netflix EME) are skipped; hooking them would silence them permanently
-- **CORS taint guard** — cross-origin elements without CORS headers are skipped for the same reason
-- **Neutral passthrough** — "stop" sets gain to 1.0, EQ to 0 dB, DRC to transparent; the Web Audio graph stays wired but audio passes through unchanged
-
----
-
-### Rule resolution (both browsers)
-
-```
-Priority (highest → lowest):
-  1. One-off override (user moved slider manually, not saved)
-  2. Exact match       music.youtube.com
-  3. Subdomain match   *.youtube.com
-  4. Wide wildcard     *.com  /  group pattern
-  5. Global default
-
-Tie-breaking: score = len(literal chars) − (wildcard count × 10), higher wins
-```
-
----
-
-## Why this exists
-
-Most volume extensions either boost the entire OS (affecting everything) or cap out at 200%. Audio Engine works at the tab level — isolated, per site, with the audio chain you'd expect from a DAW, not a toy slider. The rule engine means you set it once and forget it.
-
-The Firefox port was built because `tabCapture` was never implemented in Firefox ([Bugzilla #1391223](https://bugzilla.mozilla.org/show_bug.cgi?id=1391223), open since 2017). Rather than give up, the engine was redesigned from scratch for that constraint.
-
----
+MIT — see [LICENSE](LICENSE).
 
 <br>
 
