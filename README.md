@@ -48,20 +48,20 @@ The extension remains installed across browser restarts.
 
 ### Firefox
 
-A Firefox Add-ons (AMO) listing is coming. Until then, install the `.xpi` directly:
+A Firefox Add-ons (AMO) listing is coming. The `.xpi` on the Releases page is not yet signed by Mozilla, so the regular Firefox release will not install it permanently. You can load it for one session:
 
 1. Download **`audio-engine-firefox.xpi`** from the [Releases page](https://github.com/huseyincancalti/Audio-Engine/releases).
-2. Open `about:addons`, click the **gear icon**, and choose **Install Add-on From File**.
-3. Select the `.xpi` and confirm.
+2. Open `about:debugging`, choose **This Firefox**, then **Load Temporary Add-on**.
+3. Select the `.xpi`.
 
-The extension remains installed across restarts.
+The extension is removed when Firefox closes.
 
 ### LibreWolf
 
 LibreWolf requires one extra step:
 
 1. Open `about:config`, find **`xpinstall.signatures.required`**, and set it to `false`.
-2. Follow the Firefox installation steps above.
+2. Open `about:addons`, click the **gear icon**, choose **Install Add-on From File** and select the `.xpi`.
 
 This setting only needs to be changed once.
 

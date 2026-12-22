@@ -1,7 +1,8 @@
 node_modules/
 dist/
-!audio-engine-firefox/dist/
 *.tsbuildinfo
 .claude/
 .env
 .env.local
+*.zip
+*.xpi
