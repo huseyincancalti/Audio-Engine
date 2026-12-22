@@ -22,4 +22,4 @@ So it can process audio on whichever site you visit and apply your saved rules t
 Download the new file from [Releases](https://github.com/huseyincancalti/Audio-Engine/releases). In Chrome, unzip it over the same folder and press reload on `chrome://extensions`.
 
 **Is it free?**
-Yes, there is no payment or account.
+Yes. It is MIT-licensed, with no payment or account.

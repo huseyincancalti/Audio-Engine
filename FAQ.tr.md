@@ -22,4 +22,4 @@ Ziyaret ettiğin sitedeki sesi işleyebilmek ve kayıtlı kurallarını orada uy
 Yeni dosyayı [Releases](https://github.com/huseyincancalti/Audio-Engine/releases) sayfasından indir. Chrome'da aynı klasörün üzerine aç ve `chrome://extensions` sayfasında yenile düğmesine bas.
 
 **Ücretsiz mi?**
-Evet, ödeme ya da hesap yok.
+Evet. MIT lisanslı; ödeme ya da hesap yok.
