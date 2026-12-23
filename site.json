@@ -1,0 +1,117 @@
+{
+  "name": "Audio Engine",
+  "platforms": [
+    "Chromium",
+    "Firefox"
+  ],
+  "tr": {
+    "tagline": "Sekme bazında ses, EQ ve dinamik aralık kontrolü sağlayan tarayıcı eklentisi.",
+    "description": "Web Audio tabanlı ses işleme ve site kurallarını birleştirir. Chromium için tabCapture ve offscreen yaklaşımı, Firefox için ayrı bir Web Audio yolu kullanır. Sesin yumuşak değişimi ve tarayıcıya özel kısıtlar iş akışının bir parçasıdır.",
+    "kind": "Tarayıcı eklentisi",
+    "features": [
+      [
+        "Ses seviyesi 0–1000%",
+        "Yumuşak geçiş, çıtırtı ve kırpılmayı azaltır."
+      ],
+      [
+        "5 bantlı EQ",
+        "60 Hz, 250 Hz, 1 kHz, 4 kHz ve 12 kHz; her bant ±12 dB."
+      ],
+      [
+        "Dinamik aralık sıkıştırma",
+        "Yüksek ve kısık sesler arasındaki farkı azaltır."
+      ],
+      [
+        "Mono karıştırma",
+        "Tek bir anahtarla stereoyu mono’ya indirir."
+      ],
+      [
+        "Kural motoru",
+        "Alan adına göre kurallar (örneğin *.youtube.com için %150). Tam eşleşme, alt alan adından; alt alan adı da joker karakterden önce gelir. Sekme açıldığında, açılır pencere gerekmeden uygulanır."
+      ],
+      [
+        "Canlı VU ölçer",
+        "Ses çalarken açılır penceredeki rozet ve seviye çubuğu canlı hareket eder."
+      ]
+    ],
+    "requirements": [
+      [
+        "Chrome",
+        "116 ve üzeri"
+      ],
+      [
+        "Edge ve Brave",
+        "116 ve üzeri"
+      ],
+      [
+        "Firefox",
+        "140 ve üzeri"
+      ],
+      [
+        "LibreWolf",
+        "140 ve üzeri"
+      ]
+    ],
+    "install": [
+      "Sürümler sayfasından Chrome, Edge ve Brave için **audio-engine-chrome.zip**, Firefox için **audio-engine-firefox.xpi** dosyasını indir.",
+      "Chromium’da zip’i aç, **chrome://extensions** sayfasında Geliştirici modu’nu aç ve Paketlenmemiş öğe yükle ile klasörü seç. Firefox’ta **about:debugging** sayfasında **Load Temporary Add-on** ile .xpi’yi seç (Firefox kapanınca kaldırılır). LibreWolf’ta **about:config** içinden **xpinstall.signatures.required** değerini false yap, sonra **about:addons** sayfasından yükle.",
+      "Simgeyi araç çubuğuna sabitle; ses seviyesini ayarla ve **Save Rule** ile o alan adı için kaydet."
+    ],
+    "note": "Chrome Web Store ve Firefox Eklentileri listeleri yolda; şimdilik eklenti elle yüklenir."
+  },
+  "en": {
+    "tagline": "A browser extension for per-tab volume, EQ and dynamic range control.",
+    "description": "Combines Web Audio processing with per-site rules. Chromium uses tabCapture and an offscreen document; Firefox takes a separate Web Audio path. Smooth gain changes and browser-specific limitations are explicit parts of the workflow.",
+    "kind": "Browser extension",
+    "features": [
+      [
+        "Volume 0–1000%",
+        "Smooth transitions reduce crackle and clipping."
+      ],
+      [
+        "5-band EQ",
+        "60 Hz, 250 Hz, 1 kHz, 4 kHz and 12 kHz; each band ±12 dB."
+      ],
+      [
+        "Dynamic range compression",
+        "Reduces the difference between loud and quiet audio."
+      ],
+      [
+        "Mono mixdown",
+        "Folds stereo down to mono with a single switch."
+      ],
+      [
+        "Rule engine",
+        "Rules by domain name (for example 150% for *.youtube.com). An exact match comes before a subdomain, and a subdomain comes before a wildcard. Applied when the tab opens, without needing the popup."
+      ],
+      [
+        "Live VU meter",
+        "While audio plays, the badge and level bar in the popup move live."
+      ]
+    ],
+    "requirements": [
+      [
+        "Chrome",
+        "116 and above"
+      ],
+      [
+        "Edge and Brave",
+        "116 and above"
+      ],
+      [
+        "Firefox",
+        "140 and above"
+      ],
+      [
+        "LibreWolf",
+        "140 and above"
+      ]
+    ],
+    "install": [
+      "From the releases page, download **audio-engine-chrome.zip** for Chrome, Edge and Brave, or **audio-engine-firefox.xpi** for Firefox.",
+      "In Chromium, unzip, turn on Developer mode on the **chrome://extensions** page, and choose the folder with Load unpacked. In Firefox, pick the .xpi with **Load Temporary Add-on** on the **about:debugging** page (it is removed when Firefox closes). In LibreWolf, set **xpinstall.signatures.required** to false in **about:config**, then install it from the **about:addons** page.",
+      "Pin the icon to the toolbar; set the volume and save it for that domain with **Save Rule**."
+    ],
+    "note": "The Chrome Web Store and Firefox Add-ons listings are on the way; for now the extension is installed manually."
+  }
+}
